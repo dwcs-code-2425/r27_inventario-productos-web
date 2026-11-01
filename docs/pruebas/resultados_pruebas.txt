@@ -1,0 +1,39 @@
+PASS | T01    | GET /productos devuelve 200 y mensaje de lista vacía
+PASS | T02    | GET / ejecuta jsp:forward y muestra el listado
+PASS | T03    | GET ?accion=nuevo muestra formulario con method="post"
+PASS | T04a   | POST guardar válido responde 302 hacia /productos
+PASS | T04b   | El listado muestra el mensaje de éxito (HttpSession)
+PASS | T04c   | El producto aparece en el listado
+PASS | T04d   | BD: fila insertada con precio 185000.50 y stock 12
+PASS | T05    | El mensaje flash no se repite al recargar
+PASS | T06a   | Código duplicado: se rechaza con mensaje
+PASS | T06b   | BD: sigue habiendo 1 sola fila
+PASS | T07a   | Campos obligatorios vacíos / negativos son rechazados
+PASS | T07b   | Precio no numérico y stock decimal son rechazados
+PASS | T07c   | Precio con 3 decimales (85.000) es rechazado
+PASS | T07d   | Código con caracteres no permitidos es rechazado
+PASS | T07e   | El formulario conserva lo escrito tras un error
+PASS | T07f   | BD: ninguna validación fallida insertó filas
+PASS | T08a   | GET buscar q=tecl encuentra el producto
+PASS | T08b   | GET buscar q=zzzz muestra 'No se encontraron productos'
+PASS | T09a   | GET editar carga datos actuales (jsp:useBean)
+PASS | T09b   | En edición el código es de solo lectura
+PASS | T09c   | jsp:getProperty imprime el id en el campo oculto
+PASS | T10a   | POST actualizar responde 302
+PASS | T10b   | BD: nombre, precio y stock actualizados
+PASS | T10c   | El código NO cambia aunque se manipule el POST
+PASS | T11a   | XSS: el nombre con <script> se imprime escapado
+PASS | T11b   | UTF-8: tildes y ñ se guardan y muestran bien
+PASS | T12a   | GET con acción inválida responde 400
+PASS | T12b   | POST con acción inválida responde 400
+PASS | T12c   | Las vistas en WEB-INF no son accesibles directamente (404)
+PASS | T12d   | Una URL inexistente muestra la página de error personalizada
+PASS | T12e   | Editar un id inexistente redirige (302)
+PASS | T12f   | ...y muestra 'El producto solicitado no existe.'
+PASS | T12g   | GET no puede eliminar (accion=eliminar por GET → 400)
+PASS | T13a   | POST eliminar responde 302
+PASS | T13b   | BD: el producto ya no existe
+PASS | T13c   | Se muestra 'Producto eliminado correctamente.'
+PASS | T13d   | Eliminar un id inexistente informa el error
+----
+TOTAL: 37  PASS: 37  FAIL: 0
