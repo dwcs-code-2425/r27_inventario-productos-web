@@ -1,0 +1,25 @@
+digraph cu {
+  rankdir=LR; nodesep=0.35; ranksep=1.4;
+  node [fontname="Helvetica", fontsize=11];
+  edge [color="#2F5D8A", arrowhead=none];
+
+  actor [shape=box, label="Administrador de\ninventario", style="rounded,filled", fillcolor="#FFF8E7", color="#B8860B"];
+
+  subgraph cluster_sis {
+    label="Sistema de Gestión de Productos"; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2F5D8A";
+    node [shape=ellipse, style=filled, fillcolor="#F4F8FC", color="#2F5D8A"];
+    CU1 [label="CU-01\nRegistrar producto"];
+    CU2 [label="CU-02\nListar productos"];
+    CU3 [label="CU-03\nBuscar producto\n(id / código / nombre)"];
+    CU4 [label="CU-04\nActualizar producto"];
+    CU5 [label="CU-05\nEliminar producto"];
+    VAL [label="Validar datos\nde entrada", fillcolor="#EEF7EE", color="#3C7A3C"];
+    CONF [label="Confirmar\neliminación", fillcolor="#EEF7EE", color="#3C7A3C"];
+  }
+
+  actor -> CU1; actor -> CU2; actor -> CU3; actor -> CU4; actor -> CU5;
+  CU1 -> VAL [arrowhead=vee, style=dashed, label="«include»", fontname="Helvetica", fontsize=9];
+  CU4 -> VAL [arrowhead=vee, style=dashed, label="«include»", fontname="Helvetica", fontsize=9];
+  CU5 -> CONF [arrowhead=vee, style=dashed, label="«include»", fontname="Helvetica", fontsize=9];
+  CU4 -> CU3 [arrowhead=vee, style=dashed, label="«include»", fontname="Helvetica", fontsize=9];
+}

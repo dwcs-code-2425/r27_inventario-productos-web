@@ -1,0 +1,38 @@
+digraph clases_web {
+  rankdir=TB; nodesep=0.55; ranksep=0.85;
+  node [shape=record, fontname="Helvetica", fontsize=10.5, style=filled, fillcolor="#F4F8FC", color="#2F5D8A"];
+  edge [fontname="Helvetica", fontsize=9.5, color="#2F5D8A"];
+
+  FiltroCodificacion [label="{FiltroCodificacion|+ doFilter(request, response, cadena) : void\l}", fillcolor="#F7EEF7", color="#7A3C7A"];
+
+  ProductoServlet [label="{ProductoServlet|- productoDao : ProductoDao\l|+ init() : void\l+ doGet(request, response) : void\l+ doPost(request, response) : void\l+ destroy() : void\l- mostrarLista() : void\l- mostrarFormulario() : void\l- mostrarEdicion() : void\l- guardarProducto() : void\l- eliminarProducto() : void\l- validarCodigo / Nombre / Precio / Stock()\l- guardarMensaje() / trasladarMensajeDeSesion()\l}", fillcolor="#F7EEF7", color="#7A3C7A"];
+
+  HttpServlet [label="{«jakarta.servlet»\nHttpServlet}", fillcolor="#FFFFFF", color="#888888"];
+  Filter [label="{«jakarta.servlet»\nFilter}", fillcolor="#FFFFFF", color="#888888"];
+
+  lista [label="{«JSP»\nlista.jsp|directivas page / include\ldeclaración formatoMoneda()\lscriptlets (bucle del listado)\lexpresiones y EL\lformulario GET (búsqueda)\lformulario POST (eliminar)\l}", fillcolor="#FFF8E7", color="#B8860B"];
+  formulario [label="{«JSP»\nformulario.jsp|jsp:useBean / jsp:getProperty\ljsp:include + jsp:param\lformulario POST (guardar)\lmuestra errores de validación\l}", fillcolor="#FFF8E7", color="#B8860B"];
+  error [label="{«JSP»\nerror.jsp|isErrorPage = true\l}", fillcolor="#FFF8E7", color="#B8860B"];
+  frag [label="{«JSP fragmentos»\nencabezado.jsp / pie.jsp}", fillcolor="#FFF8E7", color="#B8860B"];
+
+  ProductoDao [label="{«interface»\nProductoDao|+ insertar() / buscarPorId() / buscarPorCodigo()\l+ listarTodos() / buscarPorNombre()\l+ actualizar() / eliminar()\l}", fillcolor="#EEF7EE", color="#3C7A3C"];
+  ProductoDaoJdbc [label="{ProductoDaoJdbc|PreparedStatement + try-with-resources\l}", fillcolor="#EEF7EE", color="#3C7A3C"];
+  ConexionBD [label="{ConexionBD|+ obtenerConexion() : Connection\l}", fillcolor="#EEF7EE", color="#3C7A3C"];
+  Producto [label="{Producto|- idProducto, codigo, nombre\l- descripcion, precio, stock\l- fechaRegistro\l|+ getters / setters\l}", fillcolor="#EEF7EE", color="#3C7A3C"];
+  Html [label="{Html|+ escapar(texto) : String \{static\}\l}", fillcolor="#FFFFFF", color="#888888"];
+
+  ProductoServlet -> HttpServlet [arrowhead=onormal, label="extiende"];
+  FiltroCodificacion -> Filter [arrowhead=onormal, style=dashed, label="implementa"];
+  ProductoServlet -> ProductoDao [arrowhead=vee, label="usa"];
+  ProductoDaoJdbc -> ProductoDao [arrowhead=onormal, style=dashed, label="implementa"];
+  ProductoDaoJdbc -> ConexionBD [arrowhead=vee];
+  ProductoDaoJdbc -> Producto [arrowhead=vee];
+  ProductoServlet -> lista [arrowhead=vee, style=dashed, label="forward"];
+  ProductoServlet -> formulario [arrowhead=vee, style=dashed, label="forward"];
+  lista -> frag [arrowhead=vee, style=dashed, label="include"];
+  formulario -> frag [arrowhead=vee, style=dashed, label="include"];
+  error -> frag [arrowhead=vee, style=dashed, label="include"];
+  lista -> Html [arrowhead=vee, style=dashed];
+  formulario -> Html [arrowhead=vee, style=dashed];
+  {rank=same; FiltroCodificacion; ProductoServlet}
+}

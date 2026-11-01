@@ -1,0 +1,20 @@
+digraph flujo {
+  rankdir=LR; nodesep=0.5; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, fillcolor="#F4F8FC", color="#2F5D8A"];
+  edge [fontname="Helvetica", fontsize=9, color="#2F5D8A"];
+
+  nav [label="Navegador\n(formulario HTML)", fillcolor="#FFF8E7", color="#B8860B"];
+  filtro [label="FiltroCodificacion\n(UTF-8)", fillcolor="#F7EEF7", color="#7A3C7A"];
+  servlet [label="ProductoServlet\ndoGet() / doPost()", fillcolor="#F7EEF7", color="#7A3C7A"];
+  dao [label="ProductoDaoJdbc\n(JDBC)", fillcolor="#EEF7EE", color="#3C7A3C"];
+  bd [label="MySQL\ninventario_db", shape=cylinder, fillcolor="#EEF7EE", color="#3C7A3C"];
+  jsp [label="Vistas JSP\nlista / formulario", fillcolor="#FFF8E7", color="#B8860B"];
+
+  nav -> filtro [label="1. GET o POST /productos"];
+  filtro -> servlet [label="2"];
+  servlet -> dao [label="3. consulta o\nmodificación"];
+  dao -> bd [label="4. SQL con\nPreparedStatement"];
+  servlet -> jsp [label="5a. GET: forward\ncon atributos", color="#3C7A3C", fontcolor="#3C7A3C"];
+  jsp -> nav [label="6a. HTML", color="#3C7A3C", fontcolor="#3C7A3C"];
+  servlet -> nav [label="5b. POST: redirect 302\n(mensaje en HttpSession)", style=dashed, color="#c0392b", fontcolor="#c0392b", constraint=false];
+}

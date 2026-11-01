@@ -1,0 +1,3 @@
+Enlace del repositorio (GitHub):
+
+https://github.com/Javier-ing/inventario-productos-web.git
