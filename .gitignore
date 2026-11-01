@@ -1,0 +1,10 @@
+target/
+bin/
+out/
+*.class
+*.war
+.idea/
+*.iml
+nbproject/private/
+.vscode/
+.DS_Store
