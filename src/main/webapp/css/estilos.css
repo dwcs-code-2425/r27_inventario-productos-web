@@ -1,0 +1,37 @@
+/* Estilos del módulo de Gestión de Productos */
+body { font-family: Arial, Helvetica, sans-serif; background: #eef2f6; color: #263238; margin: 0; font-size: 15px; }
+.cabecera { background: #2F5D8A; color: #ffffff; padding: 16px 0; }
+.contenedor { width: 920px; margin: 0 auto; }
+.cabecera h1 { margin: 0; font-size: 22px; }
+.cabecera .sub { font-size: 13px; color: #cfe0f1; margin-top: 4px; }
+.menu { background: #244a6e; padding: 8px 0; }
+.menu a { color: #ffffff; text-decoration: none; margin-right: 22px; font-size: 14px; }
+.menu a:hover { text-decoration: underline; }
+.tarjeta { background: #ffffff; border: 1px solid #d5dde5; border-radius: 6px; padding: 22px; margin: 22px 0; }
+.tarjeta h2 { margin-top: 0; color: #2F5D8A; font-size: 19px; }
+.alerta { padding: 11px 14px; border-radius: 4px; margin-bottom: 16px; font-size: 14px; }
+.alerta.exito { background: #e3f4e5; border: 1px solid #8cc990; color: #1e5a24; }
+.alerta.error { background: #fdeaea; border: 1px solid #e29a9a; color: #8a1f1f; }
+.buscador { margin-bottom: 16px; }
+.buscador input[type=text] { width: 300px; padding: 8px; border: 1px solid #b0bec5; border-radius: 4px; }
+.boton { display: inline-block; padding: 8px 16px; border: 0; border-radius: 4px; background: #2F5D8A; color: #ffffff; font-size: 14px; text-decoration: none; cursor: pointer; }
+.boton:hover { background: #244a6e; }
+.boton.secundario { background: #78909c; }
+.boton.peligro { background: #c0392b; }
+.boton.pequeno { padding: 5px 10px; font-size: 13px; }
+table.datos { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table.datos th { background: #2F5D8A; color: #ffffff; text-align: left; padding: 9px; font-size: 14px; }
+table.datos td { padding: 9px; border-bottom: 1px solid #e0e6ec; font-size: 14px; }
+table.datos tr:nth-child(even) td { background: #f6f9fc; }
+td.num, th.num { text-align: right; }
+.agotado { color: #c0392b; font-weight: bold; }
+.vacio { color: #607d8b; font-style: italic; padding: 12px 0; }
+.acciones form { display: inline; }
+.campo { margin-bottom: 16px; }
+.campo label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+.campo input, .campo textarea { width: 420px; padding: 8px; border: 1px solid #b0bec5; border-radius: 4px; font-size: 14px; font-family: Arial, Helvetica, sans-serif; }
+.campo input[readonly] { background: #eceff1; color: #607d8b; }
+.campo .ayuda { font-size: 12px; color: #78909c; margin-top: 3px; }
+.campo .msg-error { color: #c0392b; font-size: 13px; margin-top: 4px; }
+.campo.con-error input, .campo.con-error textarea { border-color: #c0392b; }
+.pie { text-align: center; color: #78909c; font-size: 12px; padding: 18px 0 30px 0; }
