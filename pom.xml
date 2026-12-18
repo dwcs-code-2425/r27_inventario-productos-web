@@ -12,7 +12,7 @@
 
     <properties>
         <!-- Release 17 compila con JDK 17, 21 o 25 y funciona en Tomcat 10.1 / 11 -->
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <failOnMissingWebXml>false</failOnMissingWebXml>
     </properties>
